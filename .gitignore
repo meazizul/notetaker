@@ -1,0 +1,19 @@
+node_modules/
+dist/
+.build/
+build/
+*.app
+.DS_Store
+.env
+.env.*
+!.env.example
+*.log
+
+# Meeting data never goes in the repository
+data/
+*.wav
+*.m4a
+*.mp3
+*.sqlite
+*.sqlite-*
+.superpowers/

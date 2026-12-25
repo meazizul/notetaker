@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Notetaker | Free AI meeting notes for Mac</title>
+  <meta name="description" content="Notetaker records the calls you join, transcribes them on your own Mac and writes a report for each one. Free and open source. No bot joins your call.">
+  <meta property="og:title" content="Notetaker | Free AI meeting notes for Mac">
+  <meta property="og:description" content="Records the calls you join, transcribes them on your own Mac and writes a report for each one. No bot, no subscription.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="assets/recap.jpg">
+  <meta name="theme-color" content="#0b7d72">
+  <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <svg class="sprite" aria-hidden="true">
+    <symbol id="i-video" viewBox="0 0 24 24"><rect x="2" y="6" width="14" height="12" rx="3"/><path d="m16 10 6-3v10l-6-3"/></symbol>
+    <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.8 3 2.8 15 0 18M12 3c-2.8 3-2.8 15 0 18"/></symbol>
+    <symbol id="i-chat" viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12Z"/></symbol>
+    <symbol id="i-mic" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></symbol>
+    <symbol id="i-doc" viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></symbol>
+    <symbol id="i-sparkle" viewBox="0 0 24 24"><path d="m12 3 1.8 5.2L19 10l-5.200 1.800L12 17l-1.800-5.200L5 10l5.200-1.800z"/><path d="M19 16v4M17 18h4"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.500-3.500"/></symbol>
+    <symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></symbol>
+    <symbol id="i-trend" viewBox="0 0 24 24"><path d="m3 17 6-6 4 4 8-8"/><path d="M15 7h6v6"/></symbol>
+    <symbol id="i-folder" viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5M4 21h16"/></symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></symbol>
+    <symbol id="i-nobot" viewBox="0 0 24 24"><circle cx="10" cy="8" r="4"/><path d="M2 21a8 8 0 0 1 13-6M17 15l5 5M22 15l-5 5"/></symbol>
+    <symbol id="i-cpu" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 5 5 9-10"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+    <symbol id="i-wand" viewBox="0 0 24 24"><path d="m4 20 11-11M14 4l1 2 2 1-2 1-1 2-1-2-2-1 2-1z"/></symbol>
+    <symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.500"/><path d="M2.500 20a6.500 6.500 0 0 1 13 0M16 4.800a3.500 3.500 0 0 1 0 6.400M18 14.500a6.500 6.500 0 0 1 3.500 5.500"/></symbol>
+    <symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><path d="M7 4.500v15l12-7.500z"/></symbol>
+    <symbol id="i-github" viewBox="0 0 16 16"><path fill="currentColor" stroke="none" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.290 6.530 5.470 7.590.400.070.550-.170.550-.380 0-.190-.010-.820-.010-1.490-2.010.370-2.530-.490-2.690-.940-.090-.230-.480-.940-.820-1.130-.280-.150-.680-.520-.010-.530.630-.010 1.080.580 1.230.820.720 1.210 1.870.870 2.330.660.070-.520.280-.870.510-1.070-1.780-.200-3.640-.890-3.640-3.950 0-.870.310-1.590.820-2.150-.080-.200-.360-1.020.080-2.120 0 0 .670-.210 2.200.820.640-.180 1.320-.270 2-.270s1.360.090 2 .270c1.530-1.040 2.200-.820 2.200-.820.440 1.100.160 1.920.080 2.120.510.560.820 1.270.820 2.150 0 3.070-1.870 3.750-3.650 3.950.290.250.540.730.540 1.480 0 1.070-.010 1.930-.010 2.200 0 .210.150.460.550.380A8.010 8.010 0 0 0 16 8c0-4.420-3.580-8-8-8Z"/></symbol>
+  </svg>
+
+  <a class="skip" href="#main">Skip to content</a>
+
+  <div class="announce">
+    <p>Notetaker is free and open source. <a href="https://github.com/meazizul/notetaker">See the code on GitHub</a></p>
+  </div>
+
+  <header class="nav">
+    <div class="wrap nav-row">
+      <a class="brand" href="#top" aria-label="Notetaker home">
+        <img src="assets/icon.svg" alt="" width="34" height="34">
+        <span>Notetaker</span>
+      </a>
+      <nav aria-label="Sections">
+        <a href="#features">Features</a>
+        <a href="#how">How it works</a>
+        <a href="#privacy">Privacy</a>
+        <a href="#compare">Compare</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+      <div class="nav-actions">
+        <a class="nav-link" href="https://github.com/meazizul/notetaker"><svg class="ico"><use href="#i-github"/></svg>GitHub</a>
+        <a class="btn small" href="#install">Download</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero" id="top">
+      <div class="wrap hero-grid">
+        <div class="hero-copy">
+          <p class="pill"><span class="live"></span>Open source · Free forever</p>
+          <h1>Your meetings, <span class="grad">written up for you.</span></h1>
+          <p class="lede">Notetaker records the calls you join, transcribes them on your own Mac and turns each one into a report with a summary, action items, a searchable transcript and answers to anything you ask.</p>
+          <div class="cta">
+            <a class="btn" href="#install"><svg class="ico"><use href="#i-download"/></svg>Download for Mac</a>
+            <a class="btn ghost" href="#how">See how it works</a>
+          </div>
+          <ul class="trust">
+            <li><svg class="ico"><use href="#i-check"/></svg>Free, no meeting limit</li>
+            <li><svg class="ico"><use href="#i-check"/></svg>No bot joins your call</li>
+            <li><svg class="ico"><use href="#i-check"/></svg>Audio stays on your Mac</li>
+          </ul>
+        </div>
+
+        <div class="hero-art">
+          <div class="stage">
+            <div class="window">
+              <div class="window-bar"><i></i><i></i><i></i><span>Notetaker</span></div>
+              <img src="assets/recap.jpg" width="2010" height="1500" alt="A Notetaker report for a sample interview: three scores, a written summary, action items with timestamps, and an audio player with chapters.">
+            </div>
+            <div class="float rec" aria-hidden="true">
+              <span class="rec-dot"></span>
+              <div><strong>Recording Zoom</strong><small>Started when your call did</small></div>
+              <span class="rec-time">12:04</span>
+            </div>
+            <div class="float todo" aria-hidden="true">
+              <p class="float-title"><svg class="ico"><use href="#i-sparkle"/></svg>Action items</p>
+              <ul>
+                <li><span class="tick"><svg class="ico"><use href="#i-check"/></svg></span>Send the take-home exercise by Friday</li>
+                <li><span class="tick"><svg class="ico"><use href="#i-check"/></svg></span>Book the system design interview</li>
+                <li><span class="tick"><svg class="ico"><use href="#i-check"/></svg></span>Priya sends references by Monday</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="band" id="apps">
+      <div class="wrap">
+        <h2 class="band-title">Records wherever you take your calls</h2>
+        <ul class="tiles">
+          <li><span class="tile-ico"><svg class="ico"><use href="#i-video"/></svg></span>Zoom</li>
+          <li><span class="tile-ico"><svg class="ico"><use href="#i-globe"/></svg></span>Google Meet</li>
+          <li><span class="tile-ico"><svg class="ico"><use href="#i-video"/></svg></span>Microsoft Teams</li>
+          <li><span class="tile-ico"><svg class="ico"><use href="#i-chat"/></svg></span>Slack</li>
+          <li><span class="tile-ico"><svg class="ico"><use href="#i-chat"/></svg></span>Discord</li>
+          <li><span class="tile-ico"><svg class="ico"><use href="#i-chat"/></svg></span>WhatsApp</li>
+          <li><span class="tile-ico"><svg class="ico"><use href="#i-video"/></svg></span>Webex</li>
+          <li><span class="tile-ico"><svg class="ico"><use href="#i-chat"/></svg></span>Signal</li>
+          <li><span class="tile-ico"><svg class="ico"><use href="#i-chat"/></svg></span>Telegram</li>
+          <li><span class="tile-ico alt"><svg class="ico"><use href="#i-mic"/></svg></span>Anything else</li>
+        </ul>
+        <p class="band-note">Calls in a browser are picked up in Chrome, Safari, Edge, Firefox, Arc, Brave, Opera and Vivaldi. For anything else, press Start recording.</p>
+      </div>
+    </section>
+
+    <section id="how">
+      <div class="wrap">
+        <p class="kicker center">How Notetaker works</p>
+        <h2 class="center">From hello to follow-up, without lifting a finger</h2>
+        <p class="sub center">Nothing to connect and nobody to invite. Join your call the way you always do.</p>
+        <ol class="steps">
+          <li>
+            <span class="step-ico"><svg class="ico"><use href="#i-mic"/></svg></span>
+            <p class="step-n">Step 1</p>
+            <h3>It notices your call</h3>
+            <p>Notetaker lives in your menu bar. When a meeting app or a browser tab starts a call, it records your microphone and the call's sound, then stops when you hang up.</p>
+          </li>
+          <li>
+            <span class="step-ico"><svg class="ico"><use href="#i-cpu"/></svg></span>
+            <p class="step-n">Step 2</p>
+            <h3>Your Mac transcribes it</h3>
+            <p>Speech becomes text on your own computer with Whisper. The audio is never uploaded anywhere.</p>
+          </li>
+          <li>
+            <span class="step-ico"><svg class="ico"><use href="#i-doc"/></svg></span>
+            <p class="step-n">Step 3</p>
+            <h3>The report is waiting</h3>
+            <p>A few minutes later the summary, action items and transcript are in your dashboard, ready to read, search, export or question.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="soft" id="features">
+      <div class="wrap">
+        <p class="kicker center">Features</p>
+        <h2 class="center">Everything you need after a meeting</h2>
+        <p class="sub center">One report per call. No meeting limits, no locked features.</p>
+
+        <div class="bento">
+          <article class="cell wide">
+            <div>
+              <span class="feat-ico"><svg class="ico"><use href="#i-doc"/></svg></span>
+              <h3>Meeting recap</h3>
+              <p>A written summary, action items with owners, key discussion points and chapters. Every item links to the moment it was said.</p>
+            </div>
+            <div class="mock" aria-hidden="true">
+              <p class="mock-h">Action items</p>
+              <div class="mock-row"><span class="ts">1:12</span><span><b>You</b> will send Priya the take-home exercise by Friday.</span></div>
+              <div class="mock-row"><span class="ts">1:12</span><span><b>You</b> will schedule a system design interview.</span></div>
+              <div class="mock-row"><span class="ts">1:20</span><span><b>Priya</b> will send her references by Monday.</span></div>
+            </div>
+          </article>
+
+          <article class="cell">
+            <span class="feat-ico"><svg class="ico"><use href="#i-sparkle"/></svg></span>
+            <h3>Ask anything</h3>
+            <p>Question one meeting or all of them. Answers cite the timestamps they came from.</p>
+            <div class="mock chat" aria-hidden="true">
+              <p class="q">What notice period did she mention?</p>
+              <p class="a">About four weeks. <span class="ts">1:05</span></p>
+            </div>
+          </article>
+
+          <article class="cell">
+            <span class="feat-ico"><svg class="ico"><use href="#i-users"/></svg></span>
+            <h3>Interview write-up</h3>
+            <p>Strengths, concerns, each question with the candidate's answer, and an overall impression.</p>
+            <div class="mock tags" aria-hidden="true">
+              <p><span class="tag good">Strength</span>Cut routing jobs from 40 minutes to 6</p>
+              <p><span class="tag probe">To probe</span>Experience owning system design</p>
+            </div>
+          </article>
+
+          <article class="cell">
+            <span class="feat-ico"><svg class="ico"><use href="#i-search"/></svg></span>
+            <h3>Transcript you can play</h3>
+            <p>Who said what, searchable. Click any line and the audio plays from there.</p>
+            <div class="mock lines" aria-hidden="true">
+              <p><span class="ts">0:47</span><span><b class="you">You</b> Why are you looking to leave?</span></p>
+              <p><span class="ts">0:49</span><span><b class="them">Priya</b> I want to work on a product customers use directly.</span></p>
+            </div>
+          </article>
+
+          <article class="cell">
+            <span class="feat-ico"><svg class="ico"><use href="#i-chart"/></svg></span>
+            <h3>Deep Dive</h3>
+            <p>Talk time, pace, filler words and questions asked for every speaker.</p>
+            <div class="mock bars" aria-hidden="true">
+              <div><span>You</span><i style="--w:41%"></i><b>41%</b></div>
+              <div><span>Priya</span><i class="alt" style="--w:59%"></i><b>59%</b></div>
+            </div>
+          </article>
+
+          <article class="cell">
+            <span class="feat-ico"><svg class="ico"><use href="#i-wand"/></svg></span>
+            <h3>Skills</h3>
+            <p>One-click prompts: follow-up email, interview scorecard, blind spots, sharper questions.</p>
+          </article>
+
+          <article class="cell">
+            <span class="feat-ico"><svg class="ico"><use href="#i-trend"/></svg></span>
+            <h3>Coaching</h3>
+            <p>See how your own talk share, pace and filler words change from meeting to meeting.</p>
+          </article>
+
+          <article class="cell">
+            <span class="feat-ico"><svg class="ico"><use href="#i-folder"/></svg></span>
+            <h3>Organise and export</h3>
+            <p>Folders, filters and search. Upload old recordings. Download any report or transcript.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="spot">
+      <div class="wrap split">
+        <div class="split-copy">
+          <p class="kicker">Transcript</p>
+          <h2>Find the sentence. Hear it again.</h2>
+          <p class="sub">Your microphone and the call are recorded as two separate tracks, so Notetaker knows what you said and what the other side said without guessing from voices.</p>
+          <ul class="ticks">
+            <li><svg class="ico"><use href="#i-check"/></svg>Click a line to play from that moment</li>
+            <li><svg class="ico"><use href="#i-check"/></svg>Search the whole conversation</li>
+            <li><svg class="ico"><use href="#i-check"/></svg>Transcribe again in another language</li>
+          </ul>
+        </div>
+        <div class="panel">
+          <div class="window">
+            <div class="window-bar"><i></i><i></i><i></i><span>Transcript</span></div>
+            <img loading="lazy" src="assets/transcript.jpg" width="2010" height="1560" alt="The transcript page: alternating lines from You and Priya with timestamps, a search box, and an audio player.">
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="spot">
+      <div class="wrap split flip">
+        <div class="split-copy">
+          <p class="kicker">Deep Dive</p>
+          <h2>See how the conversation really went</h2>
+          <p class="sub">Who held the floor, how fast each person spoke, and where the energy rose or dipped.</p>
+          <ul class="ticks">
+            <li><svg class="ico"><use href="#i-check"/></svg>Talk share and speaking time per person</li>
+            <li><svg class="ico"><use href="#i-check"/></svg>Pace against a comfortable 130 to 175 words a minute</li>
+            <li><svg class="ico"><use href="#i-check"/></svg>Filler words and questions asked</li>
+          </ul>
+          <p class="note">Scores are estimates from the audio and the words. Notetaker does not use video or faces.</p>
+        </div>
+        <div class="panel alt">
+          <div class="window">
+            <div class="window-bar"><i></i><i></i><i></i><span>Deep Dive</span></div>
+            <img loading="lazy" src="assets/deep-dive.jpg" width="2010" height="1790" alt="The Deep Dive page: a table of talk share, time, pace, fillers and questions for each speaker, a chart over time, and three scores.">
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="privacy" id="privacy">
+      <div class="wrap">
+        <p class="kicker center on-dark">Privacy</p>
+        <h2 class="center">Private by design, not by promise</h2>
+        <p class="sub center">There is no Notetaker server and no Notetaker account. Your recordings never have anywhere else to go.</p>
+        <div class="pgrid">
+          <div class="pcard"><span class="feat-ico"><svg class="ico"><use href="#i-lock"/></svg></span><h3>Audio stays put</h3><p>Recordings live in a folder on your Mac and are never uploaded.</p></div>
+          <div class="pcard"><span class="feat-ico"><svg class="ico"><use href="#i-cpu"/></svg></span><h3>Transcribed on your Mac</h3><p>Speech to text runs on your own computer.</p></div>
+          <div class="pcard"><span class="feat-ico"><svg class="ico"><use href="#i-nobot"/></svg></span><h3>No bot, no account</h3><p>Nothing joins your call and there is nothing to sign up for.</p></div>
+          <div class="pcard"><span class="feat-ico"><svg class="ico"><use href="#i-trash"/></svg></span><h3>Delete means deleted</h3><p>Remove a report and its audio and transcript are gone from your Mac.</p></div>
+        </div>
+        <p class="disclose"><strong>What does leave your Mac:</strong> the transcript text is sent to Claude, through your own Claude Code sign-in, to write the summary and answer your questions. Nothing else.</p>
+        <div class="consent">
+          <h3>Tell people you are recording</h3>
+          <p>Because no bot joins the call, nobody else sees or hears any sign that it is being recorded. Telling them, and getting their agreement where the law requires it, is your responsibility. Say it at the start of every call.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="compare">
+      <div class="wrap">
+        <p class="kicker center">Compare</p>
+        <h2 class="center">Notetaker or a subscription note taker?</h2>
+        <p class="sub center">Notetaker trades some convenience for control. Here is the honest comparison.</p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th scope="col"></th><th scope="col"><img src="assets/icon.svg" alt="" width="22" height="22">Notetaker</th><th scope="col">Typical subscription service</th></tr>
+            </thead>
+            <tbody>
+              <tr><th scope="row">Price</th><td><b>Free.</b> Open source.</td><td>A monthly fee per person. Free plans are usually limited.</td></tr>
+              <tr><th scope="row">Where recordings live</th><td>On your Mac</td><td>On the company's servers</td></tr>
+              <tr><th scope="row">How it gets the audio</th><td>Records on your Mac. Nothing joins the call.</td><td>A bot joins as a participant, or you connect your meeting account</td></tr>
+              <tr><th scope="row">Accounts to connect</th><td>None</td><td>Calendar and meeting accounts</td></tr>
+              <tr><th scope="row">Where it runs</th><td>Mac only. You take the call on that Mac.</td><td>Any device, including your phone</td></tr>
+              <tr><th scope="row">Sharing with a team</th><td>Export a file and send it</td><td>Share links, workspaces, integrations</td></tr>
+              <tr><th scope="row">Setup</th><td>About ten minutes, built from source</td><td>Sign up and go</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="soft" id="install">
+      <div class="wrap">
+        <p class="kicker center">Download</p>
+        <h2 class="center">Free. Not a free trial.</h2>
+        <p class="sub center">Every feature, every meeting, for as long as you like.</p>
+        <div class="get">
+          <div class="price">
+            <p class="price-tag"><span>$0</span> forever</p>
+            <ul class="ticks">
+              <li><svg class="ico"><use href="#i-check"/></svg>Unlimited meetings and reports</li>
+              <li><svg class="ico"><use href="#i-check"/></svg>Recap, transcript, Deep Dive, Ask and Skills</li>
+              <li><svg class="ico"><use href="#i-check"/></svg>Automatic recording in meeting apps and browsers</li>
+              <li><svg class="ico"><use href="#i-check"/></svg>Open source under the MIT licence</li>
+            </ul>
+            <p class="price-need"><strong>You need:</strong> a Mac with Apple silicon on macOS 14.4 or later, and <a href="https://claude.com/claude-code">Claude Code</a> signed in. Claude Code writes the summaries and needs a Claude plan.</p>
+          </div>
+          <div class="term-col">
+            <div class="term">
+              <div class="window-bar dark"><i></i><i></i><i></i><span>Terminal</span><button class="copy" type="button" data-copy="install-cmd">Copy</button></div>
+              <pre><code id="install-cmd">git clone https://github.com/meazizul/notetaker.git
+cd notetaker
+scripts/install.sh</code></pre>
+            </div>
+            <p class="note">There is no one-click installer yet. Paste these three lines into Terminal: the script checks your Mac, tells you how to get anything missing, and builds the app. Then open <strong>Notetaker Recorder</strong> and allow the microphone and system audio when macOS asks.</p>
+            <p class="early"><strong>Early release.</strong> Automatic recording is new. If a call is not picked up, choose <em>Start recording now</em> from the menu-bar icon and <a href="https://github.com/meazizul/notetaker/issues">tell us what happened</a>.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="faq">
+      <div class="wrap narrow">
+        <p class="kicker center">FAQ</p>
+        <h2 class="center">Questions, answered</h2>
+        <div class="faq">
+          <details>
+            <summary>Is it really free?</summary>
+            <p>The app is free and open source, and transcription runs on your Mac at no cost. The written reports and Ask use Claude through Claude Code, which needs a Claude plan. If you already have one, Notetaker adds nothing to your bill.</p>
+          </details>
+          <details>
+            <summary>Does a bot join my calls?</summary>
+            <p>No. Notetaker records your microphone and the sound of the call on your own Mac. Nothing is added to the meeting.</p>
+          </details>
+          <details>
+            <summary>Do I connect my Zoom or Google account?</summary>
+            <p>No. Notetaker does not use your meeting or calendar accounts. It notices a call because the app, or your browser, starts using the microphone.</p>
+          </details>
+          <details>
+            <summary>What if it records something that is not a meeting?</summary>
+            <p>Anything in a browser that uses the microphone, such as voice typing, looks like a call. Recordings under a minute are thrown away, you can stop any recording from the menu, and you can turn browser recording off entirely.</p>
+          </details>
+          <details>
+            <summary>Does it work on Windows, Linux or a phone?</summary>
+            <p>Not yet. It needs a Mac, and it only records calls you take on that Mac.</p>
+          </details>
+          <details>
+            <summary>Can it tell the people on the other side apart?</summary>
+            <p>Not yet. It records two tracks: you, and everyone else. The report names who said what where the conversation makes it clear, but the statistics treat the other side as one voice.</p>
+          </details>
+          <details>
+            <summary>Which languages does it understand?</summary>
+            <p>Whisper transcribes many languages. Notetaker detects the language by itself, or you can set it in Settings.</p>
+          </details>
+          <details>
+            <summary>Does it record video?</summary>
+            <p>No. Audio only.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <section class="final">
+      <div class="wrap">
+        <div class="final-card">
+          <h2>Stop paying per seat for meeting notes</h2>
+          <p>Install Notetaker once and every call you join writes itself up.</p>
+          <div class="cta center-row">
+            <a class="btn light" href="#install"><svg class="ico"><use href="#i-download"/></svg>Download for Mac</a>
+            <a class="btn outline" href="https://github.com/meazizul/notetaker"><svg class="ico"><use href="#i-github"/></svg>View on GitHub</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap foot">
+      <div class="foot-brand">
+        <a class="brand" href="#top"><img src="assets/icon.svg" alt="" width="30" height="30"><span>Notetaker</span></a>
+        <p>Free, open-source AI meeting notes that stay on your Mac.</p>
+      </div>
+      <nav aria-label="Product">
+        <h4>Product</h4>
+        <a href="#features">Features</a>
+        <a href="#how">How it works</a>
+        <a href="#privacy">Privacy</a>
+        <a href="#compare">Compare</a>
+      </nav>
+      <nav aria-label="Project">
+        <h4>Project</h4>
+        <a href="https://github.com/meazizul/notetaker">Source code</a>
+        <a href="https://github.com/meazizul/notetaker#readme">Documentation</a>
+        <a href="https://github.com/meazizul/notetaker/issues">Report a problem</a>
+        <a href="https://github.com/meazizul/notetaker/blob/main/LICENSE">MIT licence</a>
+      </nav>
+      <nav aria-label="Get started">
+        <h4>Get started</h4>
+        <a href="#install">Download</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+    </div>
+    <div class="wrap">
+      <p class="legal">Notetaker is an independent project. Zoom, Google Meet, Microsoft Teams, Slack, Discord, WhatsApp, Webex, Signal, Telegram and Claude are trademarks of their owners, who do not sponsor or endorse it.</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
