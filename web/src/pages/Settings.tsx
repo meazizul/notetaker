@@ -69,7 +69,7 @@ export default function Settings() {
             <p>
               {status.recorder.running
                 ? status.recorder.state === 'recording' ? 'The recorder is running and recording a meeting right now.' : 'The recorder is running and will start when a meeting begins.'
-                : 'The recorder is not running. Open "Notetaker Recorder" to record meetings automatically. You can still upload recordings from the Reports page.'}
+                : 'The recorder is not running. Open "Take Your Notes" to record meetings automatically. You can still upload recordings from the Reports page.'}
             </p>
             <p className="fine">Nobody else in the call is told that you are recording. Let people know before you record them.</p>
           </div>

@@ -18,7 +18,7 @@ export const REPORT: ReportContent = {
 };
 
 export function tempConfig(): Config {
-  const config = loadConfig({ NOTETAKER_DATA_DIR: mkdtempSync(join(tmpdir(), 'nt-data-')) });
+  const config = loadConfig({ TAKEYOURNOTES_DATA_DIR: mkdtempSync(join(tmpdir(), 'nt-data-')) });
   ensureDirs(config);
   return config;
 }

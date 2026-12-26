@@ -17,13 +17,13 @@ final class ServerLauncher {
 
     private func launch() {
         let info = Bundle.main.infoDictionary ?? [:]
-        guard let repo = info["NotetakerRepoPath"] as? String, let node = info["NotetakerNodePath"] as? String else { return }
+        guard let repo = info["TakeYourNotesRepoPath"] as? String, let node = info["TakeYourNotesNodePath"] as? String else { return }
         let tsx = "\(repo)/node_modules/tsx/dist/cli.mjs"
         guard FileManager.default.fileExists(atPath: tsx), FileManager.default.isExecutableFile(atPath: node) else {
-            NSLog("Notetaker: cannot start the dashboard server; expected \(tsx) and \(node)")
+            NSLog("Take Your Notes: cannot start the dashboard server; expected \(tsx) and \(node)")
             return
         }
-        let logs = FileManager.default.homeDirectoryForCurrentUser.appendingPathComponent("Library/Logs/Notetaker")
+        let logs = FileManager.default.homeDirectoryForCurrentUser.appendingPathComponent("Library/Logs/TakeYourNotes")
         try? FileManager.default.createDirectory(at: logs, withIntermediateDirectories: true)
         let logFile = logs.appendingPathComponent("server.log")
         FileManager.default.createFile(atPath: logFile.path, contents: nil)
@@ -44,7 +44,7 @@ final class ServerLauncher {
             try process.run()
             self.process = process
         } catch {
-            NSLog("Notetaker: could not start the dashboard server: \(error.localizedDescription)")
+            NSLog("Take Your Notes: could not start the dashboard server: \(error.localizedDescription)")
         }
     }
 

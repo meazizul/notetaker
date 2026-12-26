@@ -1,5 +1,5 @@
 #!/bin/bash
-# Checks what Notetaker needs, then builds the dashboard and the recorder app.
+# Checks what Take Your Notes needs, then builds the dashboard and the recorder app.
 # Usage: scripts/install.sh
 set -euo pipefail
 cd "$(dirname "$0")/.."
@@ -11,7 +11,7 @@ missing=()
 # True when version $1 is at least version $2 (numbers separated by dots).
 at_least() { [ "$(printf '%s\n%s\n' "$2" "$1" | sort -t. -k1,1n -k2,2n -k3,3n | head -n1)" = "$2" ]; }
 
-echo "Checking what Notetaker needs..."
+echo "Checking what Take Your Notes needs..."
 
 macos="$(sw_vers -productVersion 2>/dev/null || echo 0)"
 if at_least "$macos" 14.4; then echo "  ok       macOS $macos"; else missing+=("macOS 14.4 or later (this Mac has $macos). Update macOS in System Settings."); fi
@@ -42,7 +42,7 @@ fi
 
 if [ "${#missing[@]}" -gt 0 ]; then
   echo
-  echo "Still needed before Notetaker can be built:"
+  echo "Still needed before Take Your Notes can be built:"
   for item in "${missing[@]}"; do echo "  - $item"; done
   echo
   echo "Get those, then run scripts/install.sh again."
@@ -60,9 +60,9 @@ recorder/scripts/build-app.sh
 
 cat <<DONE
 
-Notetaker is ready.
+Take Your Notes is ready.
 
-  1. Open "recorder/build/Notetaker Recorder.app" (or copy it to Applications first).
+  1. Open "recorder/build/Take Your Notes.app" (or copy it to Applications first).
      A waveform icon appears in the menu bar.
   2. Allow the microphone and notifications when macOS asks. System audio is asked
      for the first time a recording starts.

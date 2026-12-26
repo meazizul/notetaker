@@ -17,3 +17,6 @@ data/
 *.sqlite
 *.sqlite-*
 .superpowers/
+
+# The website lives in its own repository (takeyournotes/takeyournotes.github.io)
+/site/

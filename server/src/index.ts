@@ -50,6 +50,6 @@ if (existsSync(join(webDist, 'index.html'))) {
 }
 
 serve({ fetch: app.fetch, port: config.port, hostname: '127.0.0.1' }, () => {
-  console.log(`Notetaker is running at http://127.0.0.1:${config.port}`);
+  console.log(`Take Your Notes is running at http://127.0.0.1:${config.port}`);
   console.log(`Data folder: ${config.dataDir}`);
 });

@@ -75,7 +75,7 @@ public final class TrackWriter {
             try file?.write(from: buffer)
             frames += Int64(buffer.frameLength)
         } catch {
-            NSLog("Notetaker: could not write audio: \(error.localizedDescription)")
+            NSLog("Take Your Notes: could not write audio: \(error.localizedDescription)")
         }
     }
 

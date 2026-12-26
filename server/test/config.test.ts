@@ -13,5 +13,5 @@ test('findTool falls back to the bare name when the tool is nowhere to be found'
 });
 
 test('loadConfig keeps an explicitly configured tool path', () => {
-  assert.equal(loadConfig({ NOTETAKER_FFMPEG: '/custom/ffmpeg', NOTETAKER_DATA_DIR: '/tmp/x' }).ffmpeg, '/custom/ffmpeg');
+  assert.equal(loadConfig({ TAKEYOURNOTES_FFMPEG: '/custom/ffmpeg', TAKEYOURNOTES_DATA_DIR: '/tmp/x' }).ffmpeg, '/custom/ffmpeg');
 });

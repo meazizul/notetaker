@@ -1,8 +1,10 @@
-# Notetaker
+# Take Your Notes
 
 A free, open-source meeting notetaker that runs on your Mac. It records the calls you join in Zoom, Google Meet, Microsoft Teams and other apps, writes the transcript, and builds a report for each one: summary, action items, key discussion points, chapters, speaker statistics and scores. A dashboard lets you read, search, export and ask questions about any meeting or all of them.
 
 There is no bot in the call and no subscription. Audio is transcribed on the Mac with Whisper. Summaries and answers come from Claude through the Claude Code app on the same Mac, so there is no separate API bill.
+
+Website: https://takeyournotes.github.io
 
 **Early release.** The report pipeline and the dashboard are covered by tests. Automatic recording of live calls is new and has had little real-world use; if a call is not picked up, use **Start recording now** in the menu and please open an issue.
 
@@ -10,24 +12,23 @@ There is no bot in the call and no subscription. Audio is transcribed on the Mac
 
 | Part | What it does |
 |---|---|
-| `recorder/` | "Notetaker Recorder", a menu-bar app. It notices when a meeting app or a browser starts a call, records your microphone and the meeting's sound as two separate tracks, and stops when the meeting ends. |
+| `recorder/` | "Take Your Notes", a menu-bar app. It notices when a meeting app or a browser starts a call, records your microphone and the meeting's sound as two separate tracks, and stops when the meeting ends. |
 | `server/` | Turns each recording into a transcript and a report, and stores everything in a local database. |
 | `web/` | The dashboard: Reports, a report page (Recap, Transcript, Deep Dive), Ask, Skills, Folders, Coaching, Settings. |
-| `site/` | The project's website, a plain static page. |
 
 ## Install
 
 Needs macOS 14.4 or later, Xcode command-line tools, Node 22.5 or later, `ffmpeg`, `whisper-cli` (whisper.cpp) with the model at `~/.cache/whisper-cpp/ggml-large-v3-turbo.bin`, and the `claude` command signed in.
 
 ```bash
-git clone https://github.com/meazizul/notetaker.git
-cd notetaker
+git clone https://github.com/takeyournotes/takeyournotes.git
+cd takeyournotes
 scripts/install.sh
 ```
 
-The script checks each requirement, tells you how to get anything that is missing (and offers to download the 1.6 GB speech model), then builds the dashboard and `recorder/build/Notetaker Recorder.app`. To do the same by hand: `npm install`, `npm run build`, `recorder/scripts/build-app.sh`.
+The script checks each requirement, tells you how to get anything that is missing (and offers to download the 1.6 GB speech model), then builds the dashboard and `recorder/build/Take Your Notes.app`. To do the same by hand: `npm install`, `npm run build`, `recorder/scripts/build-app.sh`.
 
-Then open `recorder/build/Notetaker Recorder.app` (or copy it to Applications first). A waveform icon appears in the menu bar. The app also starts the dashboard server; "Open dashboard" in its menu takes you to <http://127.0.0.1:4747>.
+Then open `recorder/build/Take Your Notes.app` (or copy it to Applications first). A waveform icon appears in the menu bar. The app also starts the dashboard server; "Open dashboard" in its menu takes you to <http://127.0.0.1:4747>.
 
 If you move this folder, run `recorder/scripts/build-app.sh` again: the app remembers where the project lives.
 
@@ -61,7 +62,7 @@ Rebuilding the app can make macOS ask again, because the app is signed locally.
 
 ### Tell people you are recording
 
-Nobody else in the call sees or hears any sign that Notetaker is recording. Telling them, and getting their agreement where the law requires it, is up to you. Say it at the start of every interview.
+Nobody else in the call sees or hears any sign that Take Your Notes is recording. Telling them, and getting their agreement where the law requires it, is up to you. Say it at the start of every interview.
 
 ## What the numbers mean
 
@@ -71,29 +72,29 @@ Your microphone is always "you". Everyone on the other side of the call currentl
 
 ## Where your data lives
 
-Everything is in `~/Library/Application Support/Notetaker/`:
+Everything is in `~/Library/Application Support/TakeYourNotes/`:
 
-- `notetaker.sqlite`: transcripts, reports, folders, chats, settings
+- `takeyournotes.sqlite`: transcripts, reports, folders, chats, settings
 - `meetings/<id>/audio.m4a`: the audio of each meeting, for playback
 - `meetings/<id>/tracks.m4a`: your side and the other side kept apart, used by Transcribe again
 - `sessions/`: recordings waiting to be processed
 
 Nothing in that folder is ever committed to git. Text is sent to Claude to write reports and answers; audio never leaves the Mac. The dashboard only answers on this Mac (`127.0.0.1`).
 
-Set `NOTETAKER_DATA_DIR` or `NOTETAKER_PORT` to use a different folder or port.
+Set `TAKEYOURNOTES_DATA_DIR` or `TAKEYOURNOTES_PORT` to use a different folder or port.
 
 ## Deleting a meeting
 
 Open the "…" menu on the meeting in Reports, or on the report page, and choose Delete. This removes the transcript, report, chats about that meeting and the audio file. It cannot be undone.
 
-To remove everything, quit the recorder and delete `~/Library/Application Support/Notetaker/`.
+To remove everything, quit the recorder and delete `~/Library/Application Support/TakeYourNotes/`.
 
 ## If something goes wrong
 
 - **A report says "Could not finish"**: open the Incomplete tab on Reports. The reason is shown, and Retry picks up where it stopped without transcribing again.
 - **One side of the conversation is missing**: the report shows a warning naming the silent track. Run the test from the menu and check the two permissions above.
 - **Nothing was recorded**: check that the menu-bar icon is there, and that Settings in the dashboard shows the recorder as running.
-- Server log: `~/Library/Logs/Notetaker/server.log`.
+- Server log: `~/Library/Logs/TakeYourNotes/server.log`.
 
 ## Development
 
@@ -101,7 +102,7 @@ To remove everything, quit the recorder and delete `~/Library/Application Suppor
 npm test                       # server tests (FAST=1 skips the real-Whisper test)
 cd recorder && swift test      # recorder tests
 npm run dev                    # server + dashboard with live reload
-scripts/make-sample.sh "$HOME/Library/Application Support/Notetaker/sessions/sample-1"   # a scripted two-voice interview to try it out
+scripts/make-sample.sh "$HOME/Library/Application Support/TakeYourNotes/sessions/sample-1"   # a scripted two-voice interview to try it out
 ```
 
 ## Not built yet
@@ -110,8 +111,8 @@ Video, calendar and meeting prep, integrations (Slack, Notion and so on), share 
 
 ## Contributing
 
-Issues and pull requests are welcome. Run `npm test` and `cd recorder && swift test` before sending a change. To add a meeting app, add its bundle identifier to `recorder/Sources/RecorderCore/MeetingApps.swift` and its label to `server/src/sources.ts` and `web/src/format.ts`. `recorder/build/Notetaker Recorder.app/Contents/MacOS/NotetakerRecorder --list-audio` prints the identifiers of the programs using sound right now.
+Issues and pull requests are welcome. Run `npm test` and `cd recorder && swift test` before sending a change. To add a meeting app, add its bundle identifier to `recorder/Sources/RecorderCore/MeetingApps.swift` and its label to `server/src/sources.ts` and `web/src/format.ts`. `recorder/build/Take Your Notes.app/Contents/MacOS/TakeYourNotesRecorder --list-audio` prints the identifiers of the programs using sound right now.
 
 ## Licence
 
-MIT. See [LICENSE](LICENSE). Notetaker is an independent project and is not affiliated with Zoom, Google, Microsoft or any other meeting service.
+MIT. See [LICENSE](LICENSE). Take Your Notes is an independent project and is not affiliated with Zoom, Google, Microsoft or any other meeting service.

@@ -207,7 +207,7 @@ final class RecordingController {
     /// Records a few seconds and reports whether each track picked anything up. Used to check permissions.
     func selfTest(seconds: TimeInterval, completion: @escaping (_ microphone: Float, _ systemAudio: Float, _ problem: String?) -> Void) {
         guard !isRecording else { completion(0, 0, "A recording is in progress."); return }
-        let dir = FileManager.default.temporaryDirectory.appendingPathComponent("notetaker-test-\(UUID().uuidString)")
+        let dir = FileManager.default.temporaryDirectory.appendingPathComponent("takeyournotes-test-\(UUID().uuidString)")
         try? FileManager.default.createDirectory(at: dir, withIntermediateDirectories: true)
         let startedAt = Date()
         var problems: [String] = []

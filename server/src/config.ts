@@ -28,18 +28,18 @@ export function findTool(name: string, env: NodeJS.ProcessEnv = process.env): st
 }
 
 export function loadConfig(env: NodeJS.ProcessEnv = process.env): Config {
-  const dataDir = env.NOTETAKER_DATA_DIR || join(homedir(), 'Library', 'Application Support', 'Notetaker');
+  const dataDir = env.TAKEYOURNOTES_DATA_DIR || join(homedir(), 'Library', 'Application Support', 'TakeYourNotes');
   return {
     dataDir,
     sessionsDir: join(dataDir, 'sessions'),
     meetingsDir: join(dataDir, 'meetings'),
     uploadsDir: join(dataDir, 'uploads'),
-    dbPath: join(dataDir, 'notetaker.sqlite'),
-    port: Number(env.NOTETAKER_PORT) || 4747,
-    whisperModel: env.NOTETAKER_WHISPER_MODEL || join(homedir(), '.cache', 'whisper-cpp', 'ggml-large-v3-turbo.bin'),
-    ffmpeg: env.NOTETAKER_FFMPEG || findTool('ffmpeg', env),
-    whisperCli: env.NOTETAKER_WHISPER_CLI || findTool('whisper-cli', env),
-    claude: env.NOTETAKER_CLAUDE || findTool('claude', env),
+    dbPath: join(dataDir, 'takeyournotes.sqlite'),
+    port: Number(env.TAKEYOURNOTES_PORT) || 4747,
+    whisperModel: env.TAKEYOURNOTES_WHISPER_MODEL || join(homedir(), '.cache', 'whisper-cpp', 'ggml-large-v3-turbo.bin'),
+    ffmpeg: env.TAKEYOURNOTES_FFMPEG || findTool('ffmpeg', env),
+    whisperCli: env.TAKEYOURNOTES_WHISPER_CLI || findTool('whisper-cli', env),
+    claude: env.TAKEYOURNOTES_CLAUDE || findTool('claude', env),
   };
 }
 

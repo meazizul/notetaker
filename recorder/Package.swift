@@ -2,11 +2,11 @@
 import PackageDescription
 
 let package = Package(
-    name: "NotetakerRecorder",
+    name: "TakeYourNotesRecorder",
     platforms: [.macOS("14.4")],
     targets: [
         .target(name: "RecorderCore"),
-        .executableTarget(name: "NotetakerRecorder", dependencies: ["RecorderCore"]),
+        .executableTarget(name: "TakeYourNotesRecorder", dependencies: ["RecorderCore"]),
         .testTarget(name: "RecorderCoreTests", dependencies: ["RecorderCore"]),
     ]
 )

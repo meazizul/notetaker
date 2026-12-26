@@ -14,7 +14,7 @@ final class ProcessTap {
     private var tapID = AudioObjectID(kAudioObjectUnknown)
     private var aggregateID = AudioObjectID(kAudioObjectUnknown)
     private var procID: AudioDeviceIOProcID?
-    private let queue = DispatchQueue(label: "notetaker.tap", qos: .userInitiated)
+    private let queue = DispatchQueue(label: "takeyournotes.tap", qos: .userInitiated)
 
     /// - Parameter processes: audio objects of the programs to capture; empty means everything the Mac is playing.
     func start(processes: [AudioObjectID], onBuffer: @escaping (AVAudioPCMBuffer) -> Void) throws {
@@ -22,7 +22,7 @@ final class ProcessTap {
             ? CATapDescription(stereoGlobalTapButExcludeProcesses: [])
             : CATapDescription(stereoMixdownOfProcesses: processes)
         description.uuid = UUID()
-        description.name = "Notetaker"
+        description.name = "Take Your Notes"
         description.isPrivate = true
         description.muteBehavior = .unmuted
 
@@ -36,7 +36,7 @@ final class ProcessTap {
         }
 
         var aggregate: [String: Any] = [
-            kAudioAggregateDeviceNameKey: "Notetaker capture",
+            kAudioAggregateDeviceNameKey: "Take Your Notes capture",
             kAudioAggregateDeviceUIDKey: UUID().uuidString,
             kAudioAggregateDeviceIsPrivateKey: true,
             kAudioAggregateDeviceIsStackedKey: false,

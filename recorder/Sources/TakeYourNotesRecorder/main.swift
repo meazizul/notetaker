@@ -4,8 +4,8 @@ import ServiceManagement
 import UserNotifications
 
 let dataDir: URL = {
-    if let custom = ProcessInfo.processInfo.environment["NOTETAKER_DATA_DIR"], !custom.isEmpty { return URL(fileURLWithPath: custom) }
-    return FileManager.default.homeDirectoryForCurrentUser.appendingPathComponent("Library/Application Support/Notetaker")
+    if let custom = ProcessInfo.processInfo.environment["TAKEYOURNOTES_DATA_DIR"], !custom.isEmpty { return URL(fileURLWithPath: custom) }
+    return FileManager.default.homeDirectoryForCurrentUser.appendingPathComponent("Library/Application Support/TakeYourNotes")
 }()
 
 // `--list-audio` prints the programs using audio right now, to check what the recorder sees during a meeting.
@@ -51,7 +51,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
             menu.addItem(item)
         }
         menu.addItem(.separator())
-        menu.addItem(NSMenuItem(title: "Quit Notetaker Recorder", action: #selector(NSApplication.terminate(_:)), keyEquivalent: "q"))
+        menu.addItem(NSMenuItem(title: "Quit Take Your Notes", action: #selector(NSApplication.terminate(_:)), keyEquivalent: "q"))
         statusItem.menu = menu
 
         controller.onChange = { [weak self] _ in self?.refresh() }
@@ -79,16 +79,16 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
             statusLine.title = String(format: "%@  %d:%02d", label, seconds / 60, seconds % 60)
             recordItem.title = "Stop recording"
             if status.warning != nil {
-                statusItem.button?.image = NSImage(systemSymbolName: "exclamationmark.triangle.fill", accessibilityDescription: "Notetaker is recording, with a problem")
+                statusItem.button?.image = NSImage(systemSymbolName: "exclamationmark.triangle.fill", accessibilityDescription: "Take Your Notes is recording, with a problem")
                 statusItem.button?.contentTintColor = .systemYellow
             } else {
-                statusItem.button?.image = NSImage(systemSymbolName: "record.circle.fill", accessibilityDescription: "Notetaker is recording")
+                statusItem.button?.image = NSImage(systemSymbolName: "record.circle.fill", accessibilityDescription: "Take Your Notes is recording")
                 statusItem.button?.contentTintColor = .systemRed
             }
         } else {
             statusLine.title = "Watching for meetings"
             recordItem.title = "Start recording now"
-            statusItem.button?.image = NSImage(systemSymbolName: "waveform", accessibilityDescription: "Notetaker")
+            statusItem.button?.image = NSImage(systemSymbolName: "waveform", accessibilityDescription: "Take Your Notes")
             statusItem.button?.contentTintColor = nil
         }
         let message = status.warning ?? status.lastMessage
@@ -105,7 +105,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         lastNotified = warning
         guard let warning, canNotify else { return }
         let content = UNMutableNotificationContent()
-        content.title = "Notetaker is missing part of this meeting"
+        content.title = "Take Your Notes is missing part of this meeting"
         content.body = warning
         content.sound = .default
         UNUserNotificationCenter.current().add(UNNotificationRequest(identifier: "capture-warning", content: content, trigger: nil))
@@ -136,8 +136,8 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
     @objc private func runTest() {
         statusLine.title = "Testing for 4 seconds…"
         controller.selfTest(seconds: 4) { [weak self] microphone, systemAudio, problem in
-            let mic = microphone > 0.001 ? "Microphone: working." : "Microphone: nothing was heard. Allow Notetaker Recorder under System Settings > Privacy & Security > Microphone, and say something during the test."
-            let system = systemAudio > 0.001 ? "Meeting sound: working." : "Meeting sound: nothing was captured. Allow Notetaker Recorder under System Settings > Privacy & Security > Screen & System Audio Recording > System Audio Recording Only, and make sure the Mac is not muted."
+            let mic = microphone > 0.001 ? "Microphone: working." : "Microphone: nothing was heard. Allow Take Your Notes under System Settings > Privacy & Security > Microphone, and say something during the test."
+            let system = systemAudio > 0.001 ? "Meeting sound: working." : "Meeting sound: nothing was captured. Allow Take Your Notes under System Settings > Privacy & Security > Screen & System Audio Recording > System Audio Recording Only, and make sure the Mac is not muted."
             self?.alert("Recording test", [mic, system, problem].compactMap { $0 }.joined(separator: "\n\n"))
             self?.refresh()
         }

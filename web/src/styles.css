@@ -148,7 +148,7 @@ select { padding-right: 26px; }
 
 /* ---------- tables ---------- */
 .table { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); }
-.row { display: grid; grid-template-columns: 52px minmax(0, 1fr) 180px minmax(150px, 220px) 40px; gap: 14px; align-items: center; padding: 11px 16px; border-top: 1px solid var(--line); }
+.row { display: grid; grid-template-columns: 52px minmax(0, 2.4fr) 150px minmax(110px, 1fr) 40px; gap: 14px; align-items: center; padding: 11px 16px; border-top: 1px solid var(--line); }
 .row.head { border-top: 0; font-size: 12px; font-weight: 650; color: var(--muted); padding-top: 9px; padding-bottom: 9px; }
 .row.clickable { cursor: pointer; }
 .row.clickable:hover { background: #fbfaf7; }

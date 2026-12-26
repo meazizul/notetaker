@@ -36,7 +36,7 @@ export default function Sidebar() {
         <span className="brand-mark" aria-hidden="true">
           <svg width="28" height="28" viewBox="0 0 64 64" fill="white"><rect x="12" y="16" width="6" height="32" rx="3" /><rect x="20.5" y="16" width="6" height="14" rx="3" /><rect x="29" y="25" width="6" height="14" rx="3" /><rect x="37.5" y="34" width="6" height="14" rx="3" /><rect x="46" y="16" width="6" height="32" rx="3" /></svg>
         </span>
-        Notetaker
+        Take Your Notes
       </div>
       <nav>
         {NAV.map((n) => (

@@ -84,7 +84,7 @@ public struct SessionWriter {
                 try Data().write(to: dir.appendingPathComponent("complete"))
                 recovered.append(name)
             } catch {
-                NSLog("Notetaker: could not recover \(name): \(error.localizedDescription)")
+                NSLog("Take Your Notes: could not recover \(name): \(error.localizedDescription)")
             }
         }
         return recovered

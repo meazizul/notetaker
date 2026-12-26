@@ -16,13 +16,13 @@ public enum CaptureCheck {
         case (false, false):
             return nil
         case (true, true):
-            return "Nothing is being captured. Allow Notetaker Recorder under \(where_) > Microphone, and under Screen & System Audio Recording > System Audio Recording Only."
+            return "Nothing is being captured. Allow Take Your Notes under \(where_) > Microphone, and under Screen & System Audio Recording > System Audio Recording Only."
         case (true, false):
-            return "Your microphone is not being captured. Allow Notetaker Recorder under \(where_) > Microphone."
+            return "Your microphone is not being captured. Allow Take Your Notes under \(where_) > Microphone."
         case (false, true):
             return finished
-                ? "Nothing was heard from the other people. If they spoke, allow Notetaker Recorder under \(where_) > Screen & System Audio Recording > System Audio Recording Only."
-                : "Nothing heard from the other people yet. If they are talking, allow Notetaker Recorder under \(where_) > Screen & System Audio Recording > System Audio Recording Only."
+                ? "Nothing was heard from the other people. If they spoke, allow Take Your Notes under \(where_) > Screen & System Audio Recording > System Audio Recording Only."
+                : "Nothing heard from the other people yet. If they are talking, allow Take Your Notes under \(where_) > Screen & System Audio Recording > System Audio Recording Only."
         }
     }
 }
